@@ -184,7 +184,7 @@
       bars(a);
       var label = NAMES[state.mode] + (state.a ? ", α = " + state.a : "") + ", " + state.K + " clients";
       title.textContent = label;
-      cv.setAttribute("aria-label", "Toy dataset of 720 images split by " + label + ".");
+      cv.setAttribute("aria-label", "Toy dataset of 720 synthetic items split by " + label + ".");
       if (animate) say(label + ": client sizes " + counts(a, state.K).join(", ") + ".");
     }
     function key(b) { return b.dataset.mode + (b.dataset.a ? "-" + b.dataset.a : "") + "-" + b.dataset.k; }

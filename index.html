@@ -7,7 +7,7 @@
 <meta name="description" content="Turn a centralized image dataset into heterogeneous federated clients without its labels, for classification, segmentation and detection. NeurIPS 2026 paper and open code.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FDS: federated dataset simulation for FL benchmarks">
-<meta property="og:description" content="Heterogeneous federated clients from any image dataset, without labels. NeurIPS 2026.">
+<meta property="og:description" content="Heterogeneous federated clients from an image dataset, without labels. NeurIPS 2026.">
 <meta property="og:image" content="https://siomvas.github.io/FDS/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -229,10 +229,10 @@
         <p class="hero__lead">FDS turns a centralized image dataset into heterogeneous federated clients without its labels, for classification, segmentation and detection alike.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://arxiv.org/pdf/2611.19975">Read the paper<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://github.com/siomvas/fds">Get the code</a></div>
       </div>
-      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="7" data-fx-params='{"angle": 0, "softness": 0.85}' role="img" aria-label="The fds explorer: a toy dataset of 720 images in embedding space, split by k-means into five colored clients">
+      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="7" data-fx-params='{"angle": 0, "softness": 0.85}' role="img" aria-label="The fds explorer: a toy dataset of 720 synthetic items, split by k-means into five colored clients">
         <div class="ly-piece" aria-hidden="true">
           <div class="ui ui-panel fds-win">
-            <div class="ui-win__bar"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-win__crumb" translate="no"><b>fds</b><i class="hide-sm">/</i><span class="hide-sm">partitioning</span><i>/</i><span>geometric</span></span><span class="ui-spacer"></span><span class="ui-meta">720 images, 5 clients</span></div>
+            <div class="ui-win__bar"><span class="ui-dots"><i></i><i></i><i></i></span><span class="ui-win__crumb" translate="no"><b>fds</b><i class="hide-sm">/</i><span class="hide-sm">partitioning</span><i>/</i><span>geometric</span></span><span class="ui-spacer"></span><span class="ui-meta">720 toy items, 5 clients</span></div>
             <div class="fds-win__body">
               <div class="fds-win__list" id="hero-list"></div>
               <canvas id="hero-canvas"></canvas>
@@ -248,7 +248,7 @@
       <div class="grid">
         <h2 class="span-5" id="explorer-h">The split explorer. <span class="muted">One dataset, three ways to split it.</span></h2>
         <div class="span-6 start-7 stack-4">
-          <p class="muted">A toy set of 720 images, split in your browser by the paper’s assignment rules. Each square is an image, colored by the client it lands on.</p>
+          <p class="muted">A toy set of 720 synthetic items standing in for images, each with a class, a lighting and a scene. Your browser splits it by the paper’s assignment rules, and the geometric split runs k-means on the toy’s 2-D layout, not on real embeddings. Each square is an item, colored by the client it lands on.</p>
           <a class="link" href="https://github.com/siomvas/fds/tree/main/partitioning">See the splitters in the code</a>
         </div>
       </div>
@@ -272,9 +272,9 @@
         </div>
         <div class="app__pane app__pane--open">
           <div class="ui-panel">
-            <div class="ui-head"><span class="ui-title" id="fds-open-title">Geometric, 5 clients</span><span class="ui-spacer"></span><span class="ui-meta">Lighting and scene per image, 8 classes</span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="fds-resample" type="button">Resample</button></div>
+            <div class="ui-head"><span class="ui-title" id="fds-open-title">Geometric, 5 clients</span><span class="ui-spacer"></span><span class="ui-meta">Lighting and scene per item, 8 classes</span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="fds-resample" type="button">Resample</button></div>
             <div class="fds-open__body">
-              <canvas id="fds-canvas" role="img" aria-label="Toy dataset of 720 images split into 5 clients by geometric partitioning"></canvas>
+              <canvas id="fds-canvas" role="img" aria-label="Toy dataset of 720 synthetic items split into 5 clients by geometric partitioning"></canvas>
               <div class="fds-clients" id="fds-clients"></div>
             </div>
           </div>
@@ -288,13 +288,13 @@
       <div class="grid grid--top">
         <div class="span-5 section-head">
           <h2 id="numbers-h">Federated splits, measured against label skew.</h2>
-          <p class="muted">Geometric splits into 10 clients, measured in the paper’s Tables 1 and 2, and the semantic pipeline checked against people.</p>
+          <p class="muted">Geometric splits into 10 clients, measured in the paper’s Tables 1 and 2, and one semantic criterion checked against human labels.</p>
         </div>
         <div class="span-6 start-7 stats fds-stats" data-moment="counter-rolls">
           <div class="stat"><p class="t-stat">0.655</p><p class="t-small muted">label divergence (JSD) on Tiny ImageNet; label skew at α&nbsp;=&nbsp;0.1 reaches 0.572</p></div>
           <div class="stat"><p class="t-stat">9.70</p><p class="t-small muted">feature divergence (MMD, ×10⁻²) of that split; label skew reaches 0.55</p></div>
           <div class="stat"><p class="t-stat">16.5</p><p class="t-small muted">MMD (×10⁻²) on ADE20K segmentation; a random split gives 0.00</p></div>
-          <div class="stat"><p class="t-stat">0.503</p><p class="t-small muted">agreement (AMI) of the cuisine labels with human labels on Food-101</p></div>
+          <div class="stat"><p class="t-stat">0.503</p><p class="t-small muted">agreement (AMI) of the cuisine labels with Food-4c’s human cuisine labels on Food-101</p></div>
         </div>
       </div>
     </div>
@@ -308,8 +308,8 @@
         </div>
         <div class="grid">
           <article class="card card--row card--open span-6" id="geometric">
-            <h3>Geometric splits of any dataset</h3>
-            <p>k-means on DINOv2-B embeddings makes one cluster per client, and the number of clients sets how severe it gets.</p>
+            <h3>Geometric splits of an image dataset</h3>
+            <p>k-means on DINOv2-B embeddings makes one cluster per client. More clients do not always mean a harder split: FedAvg lost most at 10 clients on all four datasets.</p>
             <div class="panel" data-fx="painterly-landscape" data-fx-seed="21" data-fx-params='{"drift":0}'>
               <div class="dg" data-diagram><script type="application/json">{"layout": "lanes", "alt": "Images are embedded by DINOv2-B, k-means clusters the embeddings, and each cluster becomes one federated client.", "input": {"label": "Data", "icon": "ui:images"}, "core": {"label": "k-means", "icon": "ui:chart-scatter"}, "lanes": [{"label": "Client 1", "icon": "ui:server", "meta": "cluster 1"}, {"label": "Client 2", "icon": "ui:server", "meta": "cluster 2"}, {"label": "Client 3", "icon": "ui:server", "meta": "cluster 3"}]}</script></div>
             </div>
@@ -397,7 +397,7 @@
         <div class="span-5 section-head"><h2 id="questions-h">Questions about FDS</h2></div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Does the simulation need labels?</h3><p>No. Geometric splits read pretrained embeddings and semantic splits read criteria a vision-language model assigns. Label skew stays in as a baseline.</p></div>
-          <div class="faq__item"><h3>Which federated split should I use?</h3><p>Geometric for the hardest setting with one decision, the encoder. Semantic when clients should differ along named criteria, which you design per dataset.</p></div>
+          <div class="faq__item"><h3>Which federated split should I use?</h3><p>Geometric when you want the hardest split without designing criteria: it cost FedAvg the most in 10 of the paper’s 12 dataset and client-count settings. You still choose the encoder and the number of clients. Semantic when clients should differ along named criteria, which you design per dataset.</p></div>
           <div class="faq__item"><h3>How do I cite the research?</h3>
             <div class="ui ui-panel fds-bib">
               <div class="ui-win__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-win__crumb" translate="no"><b>CITATION.bib</b></span><span class="ui-spacer"></span><button class="fds-copy" type="button" data-copy="bibtex">Copy BibTeX</button></div>
